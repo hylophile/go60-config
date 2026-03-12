@@ -11,8 +11,8 @@
     (Thread/sleep 1000))
   (println))
 
-(def lh-mountpoint (format "/run/media/%s/GLV80LHBOOT" (System/getenv "USER")))
-(def rh-mountpoint (format "/run/media/%s/GLV80RHBOOT" (System/getenv "USER")))
+(def lh-mountpoint (format "/run/media/%s/GO60LHBOOT" (System/getenv "USER")))
+(def rh-mountpoint (format "/run/media/%s/GO60RHBOOT" (System/getenv "USER")))
 
 (defn mounted? [path]
   (-> (shell {:continue :true :out :string} "lsblk")
@@ -26,7 +26,7 @@
 (defn build []
   (println "🔵 Starting build.")
   (shell "nix-build config")
-  (shell "cp result/glove80.uf2 .")
+  ; (shell "cp result/go60.uf2 .")
   (println "✅ Build successful."))
 
 (defn flash [side path]
@@ -38,7 +38,7 @@
     (do
       (println (format "Found the %s half." side))
       (println (format "Copying to %s half..." side))
-      (shell (format "cp glove80.uf2 %s" path))
+      (shell (format "cp result/go60.uf2 %s" path))
       (println (format "✅ Flashing of %s half successful." side))
       true)
     (do (println "❌ Couldn't find mountpoint.")
@@ -58,8 +58,8 @@
 (build)
 (and (flash "left" lh-mountpoint)
      (when (or (mounted? rh-mountpoint)
-               (yes-or-no? "Flash right half?"))
-       (flash "right" rh-mountpoint))
+             (yes-or-no? "Flash right half?"))
+     (flash "right" rh-mountpoint))
      (println "\n✅ Flashing successful."))
 
 

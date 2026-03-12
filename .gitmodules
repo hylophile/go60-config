@@ -1,0 +1,3 @@
+[submodule "moergo-zmk"]
+	path = moergo-zmk
+	url = https://github.com/moergo-sc/zmk/
