@@ -200,18 +200,32 @@
 };
 
 /* Custom Device-tree */
-
+#define TRPD_SCROLL <&zip_xy_to_scroll_mapper>, <&zip_scroll_scaler 1 16>, <&zip_xy_transform INPUT_TRANSFORM_Y_INVERT>, <&zip_click_to_right_click_mapper>
+#define TRPD_MOVE <&zip_xy_scaler 2 1>
+#define TRPD_MOVE_FAST <&zip_xy_scaler 9 1>
 
 /* Input Listeners */
 &cirque_lh_listener {
-    input-processors = <&zip_xy_to_scroll_mapper>, <&zip_scroll_scaler 1 16>, <&zip_xy_transform INPUT_TRANSFORM_Y_INVERT>, <&zip_click_to_right_click_mapper>;
+    input-processors = TRPD_SCROLL;
+    fast_move {
+        layers = <UML>;
+        input-processors = TRPD_MOVE_FAST;
+    };
+    move {
+        layers = <FUN>;
+        input-processors = TRPD_MOVE;
+    };
 };
 
 &cirque_rh_listener {
-    input-processors = <&zip_xy_scaler 2 1>;
-    layer_Navigation {
-        layers = <NAV>;
-        input-processors = <&zip_xy_scaler 9 1>;
+    input-processors = TRPD_MOVE;
+    fast_move {
+        layers = <NAV UML>;
+        input-processors = TRPD_MOVE_FAST;
+    };
+    scroller {
+        layers = <NUM>;
+        input-processors = TRPD_SCROLL;
     };
 };
 
@@ -555,7 +569,7 @@ ___             &kp Q           &kp W           &kp F           &kp P           
 ___             &kp A           &hml LALT R     &hml LSHIFT S   &hml LCTRL T    &kp G                   &kp M           &hmr RCTRL N    &hmr RSHIFT E   &hmr LALT I     &kp O           ___             
 &magic MAG 0    &kp Z           &kp X           &hml LGUI C     &kp D           &kp V                   &kp K           &kp H           &hmr_c LGUI 0   &dot_morph      &qexcl          ___             
 ___             ___             &thb UML TAB                                                                                                            &smart_shft     ___             ___
-                                                &lt_bspc NAV 0  &thb FUN ESC    ___                     ___             &thb NUM RET    &spc_morph
+                                                &lt_bspc NAV 0  &thb FUN ESC    &mo UML                 &mo UML         &thb NUM RET    &spc_morph
             >;
         };
 
