@@ -564,7 +564,7 @@ behaviors {
         layer_Base {
             bindings = <
 
-___             ___             ___             ___             ___             ___                     ___             ___             ___             ___             ___             ___             
+___             ___             ___             ___             ___             ___                     &kp C_MUTE      &kp C_VOL_DN    &kp C_VOL_UP    ___             ___             ___             
 ___             &kp Q           &kp W           &kp F           &kp P           &kp B                   &kp J           &kp L           &kp U           &kp Y           &kp APOS        ___             
 ___             &kp A           &hml LALT R     &hml LSHIFT S   &hml LCTRL T    &kp G                   &kp M           &hmr RCTRL N    &hmr RSHIFT E   &hmr LALT I     &kp O           ___             
 &magic MAG 0    &kp Z           &kp X           &hml LGUI C     &kp D           &kp V                   &kp K           &kp H           &hmr_c LGUI 0   &dot_morph      &qexcl          ___             
